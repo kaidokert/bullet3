@@ -79,7 +79,12 @@ ENDIF()
 
 
 
-TARGET_LINK_LIBRARIES(pybullet BulletRoboticsGUI BulletExampleBrowserLib BulletRobotics BulletFileLoader BulletWorldImporter BulletSoftBody BulletDynamics BulletCollision BulletInverseDynamicsUtils BulletInverseDynamics LinearMath OpenGLWindow gwen BussIK Bullet3Common)
+# Link libraries - conditionally include GUI libraries if OpenGL3 demos are enabled
+IF(BUILD_OPENGL3_DEMOS)
+  TARGET_LINK_LIBRARIES(pybullet BulletRoboticsGUI BulletExampleBrowserLib BulletRobotics BulletFileLoader BulletWorldImporter BulletSoftBody BulletDynamics BulletCollision BulletInverseDynamicsUtils BulletInverseDynamics LinearMath OpenGLWindow gwen BussIK Bullet3Common)
+ELSE()
+  TARGET_LINK_LIBRARIES(pybullet BulletRobotics BulletFileLoader BulletWorldImporter BulletSoftBody BulletDynamics BulletCollision BulletInverseDynamicsUtils BulletInverseDynamics LinearMath OpenGLWindow BussIK Bullet3Common)
+ENDIF()
 
 IF (WIN32)
   TARGET_LINK_LIBRARIES(pybullet ${PYTHON_LIBRARIES})

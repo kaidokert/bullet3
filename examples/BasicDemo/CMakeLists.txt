@@ -36,7 +36,9 @@ ENDIF(INTERNAL_ADD_POSTFIX_EXECUTABLE_NAMES)
 
 #################
 # Standalone BasicExampleGui using OpenGL (but not the example browser)
+# Only build when OpenGL3 support is enabled
 
+IF(BUILD_OPENGL3_DEMOS)
 
 INCLUDE_DIRECTORIES(
         ${BULLET_PHYSICS_SOURCE_DIR}/src
@@ -60,7 +62,7 @@ SET(AppBasicExampleGui_SRCS
 ADD_DEFINITIONS(-DB3_USE_STANDALONE_EXAMPLE)
 
 LINK_LIBRARIES(
-        BulletDynamics BulletCollision LinearMath OpenGLWindow Bullet3Common 
+        BulletDynamics BulletCollision LinearMath OpenGLWindow Bullet3Common
 )
 
 #some code to support OpenGL and Glew cross platform
@@ -100,5 +102,7 @@ IF (INTERNAL_ADD_POSTFIX_EXECUTABLE_NAMES)
                         SET_TARGET_PROPERTIES(AppBasicExampleGui PROPERTIES  MINSIZEREL_POSTFIX "_MinsizeRel")
                         SET_TARGET_PROPERTIES(AppBasicExampleGui PROPERTIES  RELWITHDEBINFO_POSTFIX "_RelWithDebugInfo")
 ENDIF(INTERNAL_ADD_POSTFIX_EXECUTABLE_NAMES)
+
+ENDIF(BUILD_OPENGL3_DEMOS)
 
 

@@ -163,7 +163,8 @@ LINK_LIBRARIES(
 	BulletSoftBody Bullet3Common BulletWorldImporter BulletInverseDynamicsUtils BulletInverseDynamics BulletDynamics BulletCollision LinearMath BussIK OpenGLWindow
 )
 
-
+# App_PhysicsServer_SharedMemory_GUI requires OpenGL3 support
+IF(BUILD_OPENGL3_DEMOS)
 
 IF (WIN32)
  				ADD_DEFINITIONS(-DGLEW_STATIC)
@@ -222,6 +223,8 @@ IF (INTERNAL_ADD_POSTFIX_EXECUTABLE_NAMES)
                         SET_TARGET_PROPERTIES(App_PhysicsServer_SharedMemory_GUI PROPERTIES  MINSIZEREL_POSTFIX "_MinsizeRel")
                         SET_TARGET_PROPERTIES(App_PhysicsServer_SharedMemory_GUI PROPERTIES  RELWITHDEBINFO_POSTFIX "_RelWithDebugInfo")
 ENDIF(INTERNAL_ADD_POSTFIX_EXECUTABLE_NAMES)
+
+ENDIF(BUILD_OPENGL3_DEMOS)
 
 
 #VR/OpenVR on Windows and Mac OSX
